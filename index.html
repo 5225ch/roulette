@@ -24,7 +24,7 @@ for(const button of document.querySelectorAll('[data-game]')){
  button.onclick=()=>{
   selected=button
   frame.srcdoc=games[Number(button.dataset.game)]
-  history.pushState({playing:true},'')
+
   home.hidden=true
   play.hidden=false
   back.focus()
@@ -37,6 +37,6 @@ function showTitle(){
  frame.removeAttribute('srcdoc')
  selected.focus()
 }
-back.onclick=()=>history.back()
-window.addEventListener('popstate',showTitle)
+back.onclick=showTitle
+
 </script></body></html>
